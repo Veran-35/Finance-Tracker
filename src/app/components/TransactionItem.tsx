@@ -1,5 +1,5 @@
 import { Transaction, Category, Account } from "@/app/types";
-import { fmt, fmtShort } from "@/app/utils/format";
+import { fmt } from "@/app/utils/format";
 
 const FALLBACK_CATEGORY: Category = { name: "Lainnya", color: "#aaa", icon: "📦", id: "0" };
 
@@ -33,7 +33,7 @@ export function TransactionItem({ transaction: t, categories = [], accounts = []
       </div>
       <div className="text-right flex items-center gap-3">
         <div className={`text-sm font-semibold ${t.type === "income" ? "text-teal" : "text-accent"}`}>
-          {t.type === "income" ? "+" : "-"}{isCompact ? fmtShort(t.amount) : fmt(t.amount)}
+          {t.type === "income" ? "+" : "-"}{fmt(t.amount)}
         </div>
         {(onEdit || onDelete) && (
           <div className="flex items-center gap-1">
