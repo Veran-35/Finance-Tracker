@@ -11,10 +11,19 @@ interface HeaderProps {
   onOpenSidebar?: () => void;
   dueSoon: DueSoonTodo[];
   reminderDays: number;
+  demoMode?: boolean;
+  onExitDemo?: () => void;
 }
 
 
-export function Header({ activeTab, onOpenSidebar, dueSoon, reminderDays }: HeaderProps) {
+export function Header({
+  activeTab,
+  onOpenSidebar,
+  dueSoon,
+  reminderDays,
+  demoMode = false,
+  onExitDemo,
+}: HeaderProps) {
   const { user, signOut } = useAuth();
   const [showNotif, setShowNotif] = useState(false);
   const [date, setDate] = useState(new Date());
@@ -52,7 +61,26 @@ export function Header({ activeTab, onOpenSidebar, dueSoon, reminderDays }: Head
         </div>
       </div>
       <div className="flex items-center gap-3">
-        {user && (
+        {demoMode ? (
+          <div className="flex items-center gap-2.5">
+            <div className="text-[15px] text-gray-500 tracking-wide bg-gray-100 px-2 py-1 rounded-lg font-mono font-medium">
+              {date.getHours()}
+              <span className={date.getMilliseconds() < 900 ? "text-muted-light" : "text-transparent"}>:</span>
+              {date.getMinutes().toString().padStart(2, "0")}
+            </div>
+            <span className="text-xs font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-lg">
+              Mode Demo
+            </span>
+            {onExitDemo && (
+              <button
+                onClick={onExitDemo}
+                className="py-1.5 px-3.5 border border-border-dark rounded-lg bg-white text-muted text-xs font-medium cursor-pointer transition-all duration-200 flex items-center gap-1 hover:border-accent hover:text-accent"
+              >
+                🔐 <span className="max-lg:hidden">Login</span>
+              </button>
+            )}
+          </div>
+        ) : user && (
           <div className="flex items-center gap-2.5">
             <div className="text-[15px] text-gray-500 tracking-wide bg-gray-100 px-2 py-1 rounded-lg font-mono font-medium">
               {date.getHours()}

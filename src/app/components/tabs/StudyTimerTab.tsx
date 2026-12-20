@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { useSubjects } from '@/app/hooks/useSubjects';
-import { useStudyStats } from '@/app/hooks/useStudyStats';
-import { useStudyTimer } from '@/app/hooks/useStudyTimer';
+import { useSubjects, type UseSubjectsReturn } from '@/app/hooks/useSubjects';
+import { useStudyStats, type UseStudyStatsReturn } from '@/app/hooks/useStudyStats';
+import { useStudyTimer, type UseStudyTimerReturn } from '@/app/hooks/useStudyTimer';
 import { SubjectModal } from '@/app/components/SubjectModal';
 import { StudyProgress } from '@/app/components/StudyProgress';
 import { fmtDuration, fmtDurationHuman } from '@/app/utils/format';
@@ -24,6 +24,16 @@ export function StudyTimerTab() {
   const stats = useStudyStats();
   const subj = useSubjects();
   const timer = useStudyTimer(stats.refreshStats);
+  return <StudyTimerTabContent stats={stats} subj={subj} timer={timer} />;
+}
+
+interface StudyTimerTabContentProps {
+  stats: UseStudyStatsReturn;
+  subj: UseSubjectsReturn;
+  timer: UseStudyTimerReturn;
+}
+
+export function StudyTimerTabContent({ stats, subj, timer }: StudyTimerTabContentProps) {
   const [showSubjectModal, setShowSubjectModal] = useState(false);
   const [confirmSessionId, setConfirmSessionId] = useState<string | null>(null);
 

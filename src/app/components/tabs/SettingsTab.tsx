@@ -3,10 +3,23 @@ import { CategoryModal } from "@/app/components/CategoryModal";
 import { AccountModal } from "@/app/components/AccountModal";
 import { ProfileForm } from "@/app/components/ProfileForm";
 import { UseTransactionsReturn } from "@/app/hooks/useTransactions";
-import { useProfile } from "@/app/hooks/useProfile";
+import { useProfile, type ProfileInfo } from "@/app/hooks/useProfile";
+
+export interface ProfileState {
+  profile: ProfileInfo | null;
+  loading: boolean;
+  saving: boolean;
+  error: string | null;
+  saveProfile: (input: ProfileInfo) => Promise<boolean>;
+  uploadAvatar: (file: File) => Promise<string | null>;
+}
 
 interface SettingsTabProps {
   txn: UseTransactionsReturn;
+}
+
+interface SettingsTabContentProps extends SettingsTabProps {
+  profileState: ProfileState;
 }
 
 type Panel = "categories" | "accounts";
@@ -27,8 +40,13 @@ const ENTRIES: { key: Panel; icon: string; title: string; desc: string }[] = [
 ];
 
 export function SettingsTab({ txn }: SettingsTabProps) {
+  const profileState = useProfile();
+  return <SettingsTabContent txn={txn} profileState={profileState} />;
+}
+
+export function SettingsTabContent({ txn, profileState }: SettingsTabContentProps) {
   const [open, setOpen] = useState<Panel | null>(null);
-  const { profile, loading, saving, error, saveProfile, uploadAvatar } = useProfile();
+  const { profile, loading, saving, error, saveProfile, uploadAvatar } = profileState;
 
   return (
     <div className="max-w-[640px]">

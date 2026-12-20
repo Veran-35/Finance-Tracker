@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/context/AuthContext';
 
@@ -305,6 +306,14 @@ export default function LoginPage() {
                 </button>
               </span>
             )}
+          </div>
+          <div className="mt-4 text-center">
+            <Link
+              href="/demo"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted no-underline transition-colors hover:text-accent"
+            >
+              Lihat demo tanpa login →
+            </Link>
           </div>
         </div>
       </div>
